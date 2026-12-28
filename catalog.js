@@ -5,6 +5,14 @@
   const CATS = { flat: 'Квартиры', new: 'Новостройки', house: 'Дома', land: 'Участки', com: 'Коммерция', rent: 'Аренда' };
   let all = [], map, layer;
 
+  const dname = d => {
+    const s = String(d || '').trim();
+    if (!s) return '';
+    const base = s.replace(/\s+района?$/i, '').trim();
+    const known = { 'центральный': 'Центральный', 'ильичевский': 'Ильичёвский', 'ильичёвский': 'Ильичёвский', 'левобережный': 'Левобережный', 'приморский': 'Приморский' };
+    return (known[base.toLowerCase()] || base) + ' район';
+  };
+
   function card(o) {
     const b = document.createElement('button');
     b.type = 'button';
@@ -120,7 +128,7 @@
       return o.category === cat;
     }).filter(o =>
       (!r || (r === 4 ? o.rooms >= 4 : +o.rooms === r)) &&
-      (!d || o.district === d) &&
+      (!d || dname(o.district) === d) &&
       o.price >= min && o.price <= max &&
       (!area || o.area >= area) &&
       (String(o.address) + ' ' + String(o.title) + ' ' + String(o.district)).toLowerCase().includes(q)
@@ -155,7 +163,7 @@
     all = data;
     if ($('district')) {
       $('district').innerHTML = '<option value="">Все районы</option>' +
-        [...new Set(all.map(o => o.district).filter(Boolean))].sort().map(x => `<option>${esc(x)}</option>`).join('');
+        [...new Set(all.map(o => dname(o.district)).filter(Boolean))].sort().map(x => `<option>${esc(x)}</option>`).join('');
       addEventListener('hashchange', draw);
     }
     draw();
