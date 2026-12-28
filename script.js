@@ -124,6 +124,26 @@
   // Current year in footer.
   if ($("year")) $("year").textContent = new Date().getFullYear();
 
+  // Scroll progress bar, rAF-throttled to stay smooth.
+  const progress = document.createElement("div");
+  progress.id = "scrollProgress";
+  document.body.append(progress);
+  let progressTicking = false;
+  const updateProgress = () => {
+    const el = document.documentElement;
+    const max = el.scrollHeight - el.clientHeight;
+    const value = max > 0 ? el.scrollTop / max : 0;
+    progress.style.transform = `scaleX(${value})`;
+    progressTicking = false;
+  };
+  addEventListener("scroll", () => {
+    if (!progressTicking) {
+      progressTicking = true;
+      requestAnimationFrame(updateProgress);
+    }
+  }, { passive: true });
+  updateProgress();
+
   // Make opening one FAQ close the others for a calmer mobile experience.
   const faqItems = [...document.querySelectorAll(".faq-list details")];
   faqItems.forEach(item => item.addEventListener("toggle", () => {
