@@ -3,14 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101f3d">
+  <meta name="theme-color" content="#0f1d3f">
   <meta name="description" content="Агентство недвижимости «ОЛИМП» в Мариуполе. Подбор, покупка и продажа квартир, домов, участков и коммерческой недвижимости. Проверка документов и сопровождение сделки.">
   <title>Каталог — ОЛИМП, Мариуполь</title>
   <link rel="icon" href="assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -24,7 +23,15 @@
       <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="mainNav">
         <span></span><span></span><span></span>
       </button>
-      <nav class="nav" id="mainNav" aria-label="Основная навигация"><a href="index.html">Главная</a><a href="catalog.html#flat">Купить</a><a href="catalog.html#rent">Аренда</a><a href="newbuildings.html">Новостройки</a><a href="services.html">Услуги</a><a href="about.html">О компании</a><a href="contacts.html">Контакты</a></nav>
+      <nav class="nav" id="mainNav" aria-label="Основная навигация">
+        <a href="index.html">Главная</a>
+        <a href="catalog.html#flat" class="active">Купить</a>
+        <a href="catalog.html#rent">Аренда</a>
+        <a href="newbuildings.html">Новостройки</a>
+        <a href="services.html">Услуги</a>
+        <a href="about.html">О компании</a>
+        <a href="contacts.html">Контакты</a>
+      </nav>
       <div class="header-contact">
         <a class="header-phone" href="tel:+79491239780">+7 (949) 123-97-80</a>
         <span>Пн–Пт · 9:00–17:00</span>
@@ -33,10 +40,56 @@
   </header>
 
   <main id="main">
-<section class="section catalog"><div class="container"><h1 id="catTitle">Каталог</h1><div id="tabs"></div>
-<div class="view"><button class="btn" id="fBtn" type="button">Фильтры</button><button class="btn" id="mBtn" type="button">На карте</button></div><form class="filters" id="filters"><label>Комнаты<select id="rooms"><option value="">Любые</option><option>1</option><option>2</option><option>3</option><option value="4">4 и больше</option></select></label><label>Район<select id="district"></select></label><label>Цена от, ₽<input id="min" type="number" min="0" inputmode="numeric"></label><label>Цена до, ₽<input id="max" type="number" min="0" inputmode="numeric"></label><label>Площадь от, м²<input id="area" type="number" min="0" inputmode="numeric"></label><label>Улица<input id="q" type="search"></label><label>Сортировка<select id="sort"><option value="">По умолчанию</option><option value="1">Сначала дешевле</option><option value="-1">Сначала дороже</option></select></label><button class="btn" type="reset">Сбросить</button></form>
-<div class="split"><div id="list"></div><div id="map"></div></div></div><dialog id="dlg"></dialog></section>
-</main>
+    <section class="section catalog">
+      <div class="container">
+        <h1 id="catTitle">Каталог</h1>
+        <div id="tabs"></div>
+        <div class="view">
+          <button class="btn" id="fBtn" type="button">Фильтры</button>
+          <button class="btn" id="mBtn" type="button">На карте</button>
+        </div>
+        <form class="filters" id="filters">
+          <label>Комнаты
+            <select id="rooms">
+              <option value="">Любые</option>
+              <option>1</option>
+              <option>2</option>
+              <option>3</option>
+              <option value="4">4 и больше</option>
+            </select>
+          </label>
+          <label>Район
+            <select id="district"></select>
+          </label>
+          <label>Цена от, ₽
+            <input id="min" type="number" min="0" inputmode="numeric">
+          </label>
+          <label>Цена до, ₽
+            <input id="max" type="number" min="0" inputmode="numeric">
+          </label>
+          <label>Площадь от, м²
+            <input id="area" type="number" min="0" inputmode="numeric">
+          </label>
+          <label>Улица
+            <input id="q" type="search">
+          </label>
+          <label>Сортировка
+            <select id="sort">
+              <option value="">По умолчанию</option>
+              <option value="1">Сначала дешевле</option>
+              <option value="-1">Сначала дороже</option>
+            </select>
+          </label>
+          <button class="btn" type="reset">Сбросить</button>
+        </form>
+        <div class="split">
+          <div id="list"></div>
+          <div id="map"></div>
+        </div>
+      </div>
+      <dialog id="dlg"></dialog>
+    </section>
+  </main>
 
   <footer class="footer">
     <div class="container footer-main">
@@ -49,5 +102,7 @@
 
   <a class="mobile-call" href="tel:+79491239780"><span>☎</span> Позвонить в «ОЛИМП»</a>
   <script src="script.js"></script>
-<script src="config.js"></script><script src="catalog.js"></script></body>
+  <script src="config.js"></script>
+  <script src="catalog.js"></script>
+</body>
 </html>

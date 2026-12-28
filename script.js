@@ -10,7 +10,9 @@
       const href = a.getAttribute("href") || "";
       const page = href.split("#")[0];
       if (page === path || (path === "" && page === "index.html")) {
-        a.style.color = "#ff9355";
+        a.classList.add("active");
+      } else {
+        a.classList.remove("active");
       }
     });
   }
@@ -37,7 +39,7 @@
 
   // Soft reveal animations; content remains visible if IntersectionObserver is unavailable.
   const revealTargets = document.querySelectorAll(
-    ".value-card,.service-card,.newbuild-visual,.newbuild-copy,.process-item,.check-row,.contact-card,.faq-list details,.career-banner"
+    ".value-card,.service-card,.newbuild-visual,.newbuild-copy,.process-item,.check-row,.contact-card,.faq-list details,.career-banner,.quick-grid>a"
   );
   if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     revealTargets.forEach(el => el.classList.add("reveal"));
@@ -79,7 +81,8 @@
     });
     calculate();
   }
-// Fill the request type from contextual links.
+
+  // Fill the request type from contextual links.
   document.querySelectorAll("[data-intent]").forEach(link => {
     link.addEventListener("click", () => {
       const field = $("requestType");

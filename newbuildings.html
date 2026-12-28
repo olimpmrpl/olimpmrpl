@@ -3,14 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101f3d">
+  <meta name="theme-color" content="#0f1d3f">
   <meta name="description" content="Агентство недвижимости «ОЛИМП» в Мариуполе. Подбор, покупка и продажа квартир, домов, участков и коммерческой недвижимости. Проверка документов и сопровождение сделки.">
   <title>Новостройки — ОЛИМП, Мариуполь</title>
   <link rel="icon" href="assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -24,7 +23,15 @@
       <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="mainNav">
         <span></span><span></span><span></span>
       </button>
-      <nav class="nav" id="mainNav" aria-label="Основная навигация"><a href="index.html">Главная</a><a href="catalog.html#flat">Купить</a><a href="catalog.html#rent">Аренда</a><a href="newbuildings.html">Новостройки</a><a href="services.html">Услуги</a><a href="about.html">О компании</a><a href="contacts.html">Контакты</a></nav>
+      <nav class="nav" id="mainNav" aria-label="Основная навигация">
+        <a href="index.html">Главная</a>
+        <a href="catalog.html#flat">Купить</a>
+        <a href="catalog.html#rent">Аренда</a>
+        <a href="newbuildings.html" class="active">Новостройки</a>
+        <a href="services.html">Услуги</a>
+        <a href="about.html">О компании</a>
+        <a href="contacts.html">Контакты</a>
+      </nav>
       <div class="header-contact">
         <a class="header-phone" href="tel:+79491239780">+7 (949) 123-97-80</a>
         <span>Пн–Пт · 9:00–17:00</span>
@@ -37,7 +44,10 @@
       <div class="container newbuild-grid">
         <div class="newbuild-visual">
           <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85" alt="Современная квартира с панорамными окнами" loading="lazy">
-          <div class="image-caption"><span>Новостройки</span><b>Выбор с расчётом на будущее</b></div>
+          <div class="image-caption">
+            <span>Новостройки</span>
+            <b>Выбор с расчётом на будущее</b>
+          </div>
         </div>
         <div class="newbuild-copy">
           <span class="kicker">Отдельное направление</span>
@@ -50,34 +60,59 @@
             <li>Разберём первоначальный взнос, срок и ориентировочный платёж.</li>
             <li>Подскажем, какие условия нужно подтвердить у банка до решения.</li>
           </ul>
-          <a class="btn btn-dark" href="contacts.html?intent=Новостройка и ипотека#request" >Подобрать новостройку <span>↗</span></a>
+          <a class="btn btn-dark" href="contacts.html?intent=Новостройка и ипотека#request">Подобрать новостройку <span>↗</span></a>
           <p class="fineprint">Ставка до 2% — ориентир по льготной программе, а не обещание одобрения. Итоговые условия, лимиты, требования к заёмщику и объекту необходимо проверить у банка-участника перед подачей заявки.</p>
         </div>
       </div>
     </section>
+
     <section class="section mortgage-section" id="mortgage">
       <div class="container mortgage-grid">
         <div>
           <span class="kicker kicker-light">Планирование бюджета</span>
           <h2>Рассчитайте<br><em>примерный платёж</em></h2>
           <p class="mortgage-intro">Калькулятор поможет получить ориентир по ежемесячному аннуитетному платежу. Измените стоимость, первоначальный взнос и срок — результат пересчитается автоматически.</p>
-          <div class="mortgage-note"><b>Важно знать</b><span>Расчёт предварительный: он не учитывает страховки, комиссии и дополнительные расходы. Фактический платёж определяет банк по условиям кредитного договора.</span></div>
+          <div class="mortgage-note">
+            <b>Важно знать</b>
+            <span>Расчёт предварительный: он не учитывает страховки, комиссии и дополнительные расходы. Фактический платёж определяет банк по условиям кредитного договора.</span>
+          </div>
         </div>
         <div class="calculator">
-          <div class="calc-head"><span>Калькулятор ипотеки</span><span class="calc-rate">2% годовых*</span></div>
-          <label>Стоимость недвижимости, ₽<input id="propertyPrice" type="number" min="0" step="50000" value="5000000"></label>
-          <label>Первоначальный взнос, ₽<input id="downPayment" type="number" min="0" step="50000" value="500000"></label>
-          <div class="calc-two">
-            <label>Срок кредита<select id="loanYears"><option value="10">10 лет</option><option value="15">15 лет</option><option value="20">20 лет</option><option value="25">25 лет</option><option value="30" selected>30 лет</option></select></label>
-            <label>Ставка, %<input id="loanRate" type="number" min="0" max="40" step="0.1" value="2"></label>
+          <div class="calc-head">
+            <span>Калькулятор ипотеки</span>
+            <span class="calc-rate">2% годовых*</span>
           </div>
-          <div class="calc-result"><span>Ориентировочный платёж в месяц</span><strong id="monthlyPayment">—</strong><small id="loanSummary">Введите параметры расчёта</small></div>
+          <label>Стоимость недвижимости, ₽
+            <input id="propertyPrice" type="number" min="0" step="50000" value="5000000">
+          </label>
+          <label>Первоначальный взнос, ₽
+            <input id="downPayment" type="number" min="0" step="50000" value="500000">
+          </label>
+          <div class="calc-two">
+            <label>Срок кредита
+              <select id="loanYears">
+                <option value="10">10 лет</option>
+                <option value="15">15 лет</option>
+                <option value="20">20 лет</option>
+                <option value="25">25 лет</option>
+                <option value="30" selected>30 лет</option>
+              </select>
+            </label>
+            <label>Ставка, %
+              <input id="loanRate" type="number" min="0" max="40" step="0.1" value="2">
+            </label>
+          </div>
+          <div class="calc-result">
+            <span>Ориентировочный платёж в месяц</span>
+            <strong id="monthlyPayment">—</strong>
+            <small id="loanSummary">Введите параметры расчёта</small>
+          </div>
           <p class="calc-foot">* Для примера используется ставка 2%. Доступность программы и актуальные параметры уточняйте в банке.</p>
-          <a class="btn btn-orange btn-full" href="contacts.html?intent=Консультация по ипотеке#request" >Обсудить расчёт <span>↗</span></a>
+          <a class="btn btn-orange btn-full" href="contacts.html?intent=Консультация по ипотеке#request">Обсудить расчёт <span>↗</span></a>
         </div>
       </div>
     </section>
-</main>
+  </main>
 
   <footer class="footer">
     <div class="container footer-main">
