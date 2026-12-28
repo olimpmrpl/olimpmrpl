@@ -106,10 +106,39 @@
   // Mortgage calculator: validates input and handles zero interest.
   const price = $("propertyPrice"), down = $("downPayment"), years = $("loanYears"), rate = $("loanRate");
   const payment = $("monthlyPayment"), summary = $("loanSummary");
-  const rub = n => new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 0 }).format(n) + " ₽";
+  const formatAmountValue = value => {
+    const digits = String(value).replace(/\D/g, "").replace(/^0+(?=\d)/, "");
+    return digits ? digits.replace(/\B(?=(\d{3})+(?!\d))/g, " ") : "";
+  };
+  const parseAmount = el => {
+    const digits = String(el.value).replace(/\D/g, "");
+    return digits ? Number(digits) : 0;
+  };
+  const rub = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₽";
+  const formatAmountInput = el => {
+    const oldValue = el.value;
+    const caret = el.selectionStart ?? oldValue.length;
+    const digitsBefore = oldValue.slice(0, caret).replace(/\D/g, "").length;
+    const formatted = formatAmountValue(oldValue);
+    el.value = formatted;
+    let digitsSeen = 0;
+    let position = formatted.length;
+    if (digitsBefore === 0) {
+      position = 0;
+    } else {
+      for (let i = 0; i < formatted.length; i++) {
+        if (/\d/.test(formatted[i])) digitsSeen++;
+        if (digitsSeen === digitsBefore) {
+          position = i + 1;
+          break;
+        }
+      }
+    }
+    el.setSelectionRange(position, position);
+  };
   const calculate = () => {
-    const total = Math.max(0, Number(price.value) || 0);
-    const initial = Math.max(0, Number(down.value) || 0);
+    const total = Math.max(0, parseAmount(price));
+    const initial = Math.max(0, parseAmount(down));
     const term = Math.max(1, Number(years.value) || 1) * 12;
     const annual = Math.min(40, Math.max(0, Number(rate.value) || 0)) / 100;
     const loan = Math.max(0, total - initial);
@@ -124,7 +153,18 @@
     summary.textContent = "Сумма кредита: " + rub(loan) + " · Срок: " + (term / 12) + " лет";
   };
   if (price && down && years && rate && payment) {
-    [price, down, years, rate].forEach(el => {
+    [price, down].forEach(el => {
+      el.value = formatAmountValue(el.value);
+      el.addEventListener("input", () => {
+        formatAmountInput(el);
+        calculate();
+      });
+      el.addEventListener("change", () => {
+        formatAmountInput(el);
+        calculate();
+      });
+    });
+    [years, rate].forEach(el => {
       el.addEventListener("input", calculate);
       el.addEventListener("change", calculate);
     });
