@@ -1884,9 +1884,3 @@ textarea {
   pointer-events: none;
 }
 
-/* ============ Rendering optimization ============ */
-
-.section:not(.catalog) {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 900px;
-}
