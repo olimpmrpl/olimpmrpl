@@ -9,7 +9,7 @@
     const s = String(d || '').trim();
     if (!s) return '';
     const base = s.replace(/\s+района?$/i, '').trim();
-    const known = { 'центральный': 'Центральный', 'ильичевский': 'Ильичёвский', 'ильичёвский': 'Ильичёвский', 'левобережный': 'Левобережный', 'приморский': 'Приморский' };
+    const known = { 'центральный': 'Центральный', 'ильичевский': 'Ильичёвский', 'ильичёвский': 'Ильичёвский', 'левобережный': 'Левобережный', 'приморский': 'Приморский', 'жовтневый': 'Жовтневый' };
     return (known[base.toLowerCase()] || base) + ' район';
   };
 
@@ -162,8 +162,8 @@
   load('feed.php').catch(() => load('objects.json')).then(data => {
     all = data;
     if ($('district')) {
-      $('district').innerHTML = '<option value="">Все районы</option>' +
-        [...new Set(all.map(o => dname(o.district)).filter(Boolean))].sort().map(x => `<option>${esc(x)}</option>`).join('');
+      const districtList = [...new Set(['Центральный район', 'Ильичёвский район', 'Левобережный район', 'Жовтневый район', ...all.map(o => dname(o.district)).filter(Boolean)])].sort();
+      $('district').innerHTML = '<option value="">Все районы</option>' + districtList.map(x => `<option>${esc(x)}</option>`).join('');
       addEventListener('hashchange', draw);
     }
     draw();
