@@ -139,7 +139,7 @@
     });
   });
 
-  // Prepare a Telegram share message. User reviews and sends it themselves.
+  // Open the Telegram chat and prepare a friendly message for copying.
   $("requestForm")?.addEventListener("submit", e => {
     e.preventDefault();
     const type = $("requestType").value;
@@ -147,18 +147,46 @@
     const budget = $("budget").value.trim();
     const wishes = $("wishes").value.trim();
     const name = $("clientName").value.trim();
-    const parts = [
-      "Здравствуйте! Хочу обратиться в агентство недвижимости «ОЛИМП».",
-      "Запрос: " + type,
-      "Объект: " + object,
-      budget ? "Бюджет: " + budget + " ₽" : "",
-      wishes ? "Пожелания: " + wishes : "",
-      name ? "Имя: " + name : "",
-      "Подскажите, пожалуйста, какие следующие шаги?"
-    ].filter(Boolean);
-    const message = encodeURIComponent(parts.join("\n"));
-    window.open("https://t.me/share/url?url=https%3A%2F%2Ft.me%2Folimp_helper&text=" + message, "_blank", "noopener");
-    $("formHint").textContent = "Сообщение подготовлено. Проверьте текст в Telegram и отправьте его аккаунту @olimp_helper.";
+    const objectText = object === "Пока не определился" ? "недвижимость" : object.toLowerCase();
+    let requestLine;
+    if (/продаж/i.test(type)) requestLine = `Хочу продать: ${objectText}`;
+    else if (/аренд/i.test(type)) requestLine = `Хочу снять в аренду: ${objectText}`;
+    else if (/покупк/i.test(type)) requestLine = `Хочу купить: ${objectText}`;
+    else requestLine = `Меня интересует: ${type.toLowerCase()}`;
+    const message = [
+      `Привет! Меня зовут: ${name || "—"}`,
+      requestLine,
+      `Бюджет: ${budget ? budget + " ₽" : "—"}`,
+      `Пожелания: ${wishes || "—"}`,
+      "Подскажите, с чего начать?"
+    ].join("\n");
+
+    let messageBox = $("preparedMessage");
+    if (!messageBox) {
+      messageBox = document.createElement("textarea");
+      messageBox.id = "preparedMessage";
+      messageBox.className = "prepared-message";
+      messageBox.readOnly = true;
+      messageBox.rows = 6;
+      messageBox.setAttribute("aria-label", "Текст сообщения для Telegram");
+      $("requestForm").insertBefore(messageBox, $("formHint"));
+    }
+    messageBox.value = message;
+
+    let copied = Promise.resolve(false);
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        copied = navigator.clipboard.writeText(message).then(() => true).catch(() => false);
+      }
+    } catch (error) {
+      copied = Promise.resolve(false);
+    }
+    window.open("https://t.me/olimp_helper", "_blank", "noopener");
+    copied.then(ok => {
+      $("formHint").textContent = ok
+        ? "Чат @olimp_helper открыт. Сообщение скопировано — вставьте его в чат (Ctrl+V или длинное нажатие → Вставить)."
+        : "Чат @olimp_helper открыт. Скопируйте текст из поля ниже и вставьте его в чат.";
+    });
   });
 
   // Current year in footer.

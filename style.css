@@ -2209,3 +2209,18 @@ textarea {
     display: none;
   }
 }
+
+.prepared-message {
+  width: 100%;
+  min-height: 120px;
+  margin-top: 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.5;
+  resize: vertical;
+}
