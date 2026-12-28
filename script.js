@@ -117,7 +117,7 @@
       "Подскажите, пожалуйста, какие следующие шаги?"
     ].filter(Boolean);
     const message = encodeURIComponent(parts.join("\n"));
-    window.open("https://t.me/share/url?url=https%3A%2F%2Ft.me%2Folimp_mrpl&text=" + message, "_blank", "noopener");
+    window.open("https://t.me/share/url?url=https%3A%2F%2Ft.me%2Folimp_helper&text=" + message, "_blank", "noopener");
     $("formHint").textContent = "Сообщение подготовлено. Проверьте текст в Telegram и отправьте его агентству.";
   });
 
