@@ -12,19 +12,55 @@
     });
   }
 
-  // Highlight current page in navigation
-  if (nav) {
-    const path = location.pathname.split("/").pop() || "index.html";
+  const currentPage = () => {
+    const raw = location.pathname.split("/").pop();
+    return !raw || !raw.includes(".") ? "index.html" : raw;
+  };
+
+  // Highlight current page in navigation, including catalog hash tabs.
+  const updateNavActive = () => {
+    if (!nav) return;
+    const path = currentPage();
+    const hash = location.hash.slice(1) || "flat";
     nav.querySelectorAll("a").forEach(a => {
       const href = a.getAttribute("href") || "";
-      const page = href.split("#")[0];
-      if (page === path || (path === "" && page === "index.html")) {
-        a.classList.add("active");
-      } else {
-        a.classList.remove("active");
+      const [page, linkHash] = href.split("#");
+      let active = page === path;
+      if (active && path === "catalog.html") {
+        if (linkHash === "rent") active = hash === "rent";
+        else if (linkHash === "flat") active = hash !== "rent";
       }
+      a.classList.toggle("active", active);
+      if (active) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
     });
-  }
+  };
+  updateNavActive();
+  addEventListener("hashchange", updateNavActive);
+
+  // Mobile bottom tabs for quick navigation.
+  const tabItems = [
+    { page: "index.html", href: "index.html", label: "Главная", icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>' },
+    { page: "catalog.html", href: "catalog.html#flat", label: "Каталог", icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>' },
+    { page: "services.html", href: "services.html", label: "Услуги", icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>' },
+    { page: "social.html", href: "social.html", label: "Соцсети", icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14c2.8.5 5 2.9 5 6"/></svg>' },
+    { page: "contacts.html", href: "contacts.html", label: "Контакты", icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>' }
+  ];
+  const path = currentPage();
+  const tabBar = document.createElement("nav");
+  tabBar.className = "tab-bar";
+  tabBar.setAttribute("aria-label", "Мобильная навигация");
+  tabItems.forEach(item => {
+    const link = document.createElement("a");
+    link.href = item.href;
+    if (item.page === path) {
+      link.classList.add("active");
+      link.setAttribute("aria-current", "page");
+    }
+    link.innerHTML = item.icon + `<span>${item.label}</span>`;
+    tabBar.append(link);
+  });
+  document.body.append(tabBar);
 
   // Mobile navigation: closes on link selection, Escape and outside click.
   if (menuToggle && nav) {
@@ -43,6 +79,10 @@
     });
     nav.querySelectorAll("a").forEach(a => a.addEventListener("click", closeMenu));
     document.addEventListener("keydown", e => { if (e.key === "Escape") closeMenu(); });
+    document.addEventListener("click", e => {
+      const insideHeader = e.target instanceof Element && e.target.closest(".header");
+      if (!insideHeader) closeMenu();
+    });
     window.addEventListener("resize", () => { if (window.innerWidth > 1180) closeMenu(); });
   }
 
@@ -118,7 +158,7 @@
     ].filter(Boolean);
     const message = encodeURIComponent(parts.join("\n"));
     window.open("https://t.me/share/url?url=https%3A%2F%2Ft.me%2Folimp_helper&text=" + message, "_blank", "noopener");
-    $("formHint").textContent = "Сообщение подготовлено. Проверьте текст в Telegram и отправьте его агентству.";
+    $("formHint").textContent = "Сообщение подготовлено. Проверьте текст в Telegram и отправьте его аккаунту @olimp_helper.";
   });
 
   // Current year in footer.
@@ -150,5 +190,8 @@
     if (item.open) faqItems.filter(other => other !== item).forEach(other => other.open = false);
   }));
   const intent = new URLSearchParams(location.search).get("intent");
-  if (intent && $("requestType")) $("requestType").value = intent;
+  const requestType = $("requestType");
+  if (intent && requestType && [...requestType.options].some(option => option.value === intent)) {
+    requestType.value = intent;
+  }
 })();

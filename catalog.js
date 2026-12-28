@@ -3,7 +3,7 @@
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
   const rub = n => Math.round(n).toLocaleString('ru-RU') + ' ₽';
   const CATS = { flat: 'Квартиры', new: 'Новостройки', house: 'Дома', land: 'Участки', com: 'Коммерция', rent: 'Аренда' };
-  let all = [], map, layer;
+  let all = [];
 
   const dname = d => {
     const s = String(d || '').trim();
@@ -48,7 +48,7 @@
     if (o.floor && o.floors) bits.push(o.floor + '/' + o.floors + ' эт.');
     if (o.district) bits.push(o.district);
     if (o.area && o.deal !== 'rent') bits.push(Math.round(o.price / o.area).toLocaleString('ru-RU') + ' ₽/м²');
-    d.innerHTML = (o.images || []).map(i => `<img src="${esc(i)}" alt="">`).join('') +
+    d.innerHTML = (o.images || []).map(i => `<img src="${esc(i)}" alt="" loading="lazy" decoding="async">`).join('') +
       `<h2>${esc(o.title)}</h2>
       <h3>${rub(o.price)}${o.deal === 'rent' ? ' / мес' : ''}</h3>
       ${bits.length ? `<p class="meta">${esc(bits.join(' · '))}</p>` : ''}
@@ -56,7 +56,7 @@
       <p>${esc(o.description)}</p>
       <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px">
         <a class="btn btn-orange" href="tel:+79491239780">Позвонить</a>
-        <a class="btn" href="https://t.me/olimp_mrpl" target="_blank" rel="noopener">Telegram</a>
+        <a class="btn" href="https://t.me/olimp_helper" target="_blank" rel="noopener">Telegram: @olimp_helper</a>
         <button type="button" class="btn" id="dlgClose">Закрыть</button>
       </div>`;
     d.querySelector('#dlgClose').onclick = () => d.close();
@@ -69,14 +69,12 @@
     if (!box || !box.offsetWidth) return;
     const pts = shown.filter(o => o.lat && o.lng);
     if (!pts.length) {
-      box.innerHTML = '<div style="display:grid;place-items:center;height:100%;color:var(--muted);padding:24px;text-align:center">Нет объектов с координатами для карты</div>';
+      box.innerHTML = '<div style="display:grid;place-items:center;height:100%;color:var(--text-muted);padding:24px;text-align:center">Нет объектов с координатами для карты</div>';
       return;
     }
     const marks = pts.slice(0, 90).map(o => `${o.lng},${o.lat},pm2orm`).join('~');
     box.innerHTML = `<iframe title="Яндекс Карта объектов" loading="lazy" src="https://yandex.ru/map-widget/v1/?ll=${pts[0].lng},${pts[0].lat}&z=12&pt=${marks}"></iframe>`;
   }
-
-  function startMap() {}
 
   function draw() {
     if (!$('list')) {
@@ -114,7 +112,7 @@
     $('list').replaceChildren(...shown.map(card));
     if (!shown.length) {
       const empty = document.createElement('p');
-      empty.style.cssText = 'color:var(--muted);padding:24px 0;grid-column:1/-1';
+      empty.style.cssText = 'color:var(--text-muted);padding:24px 0;grid-column:1/-1';
       empty.textContent = 'Ничего не нашлось. Сбросьте фильтры или позвоните нам: +7 (949) 123-97-80';
       $('list').append(empty);
     }
@@ -132,7 +130,6 @@
       drawMap();
     };
   }
-  startMap();
   const load = u => fetch(u).then(r => { if (!r.ok) throw 0; return r.json(); });
   load('feed.php').catch(() => load('objects.json')).then(data => {
     all = data;
