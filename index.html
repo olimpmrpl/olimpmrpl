@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>try{var t=localStorage.getItem('olimp-theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}document.documentElement.dataset.theme=t;}catch(e){}</script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -17,7 +18,7 @@
   <header class="header" id="top">
     <div class="container header-inner">
       <a class="brand" href="index.html" aria-label="ОЛИМП — главная">
-        <img src="assets/logo.png" alt="" onerror="this.hidden=true">
+        <img class="logo-dark" src="assets/logo-dark.png" alt="" onerror="this.hidden=true"><img class="logo-light" src="assets/logo-light.png" alt="" onerror="this.hidden=true">
         <span>ОЛИМП<small>АГЕНТСТВО НЕДВИЖИМОСТИ</small></span>
       </a>
       <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="mainNav">
@@ -32,6 +33,7 @@
         <a href="about.html">О компании</a>
         <a href="contacts.html">Контакты</a>
       </nav>
+      <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему" title="Сменить тему"><span class="icon-sun">☀</span><span class="icon-moon">☾</span></button>
       <div class="header-contact">
         <a class="header-phone" href="tel:+79491239780">+7 (949) 123-97-80</a>
         <span>Пн–Пт · 9:00–17:00</span>
@@ -114,11 +116,60 @@
         </article>
       </div>
     </section>
+    <section class="section process-section" id="process">
+      <div class="container">
+        <div class="section-top">
+          <div class="section-heading">
+            <span class="kicker">Как мы работаем</span>
+            <h2>От запроса<br><em>до ключей</em></h2>
+          </div>
+          <p class="section-aside">Базовый порядок действий, который помогает ничего не упустить на каждой сделке. Состав этапов зависит от объекта и вашей задачи.</p>
+        </div>
+        <div class="process-list">
+          <article class="process-item"><span>01</span><div><h3>Знакомимся с задачей</h3><p>Обсуждаем, что вы хотите купить или продать, желаемые сроки, бюджет и важные условия.</p></div><b>↗</b></article>
+          <article class="process-item"><span>02</span><div><h3>Формируем план действий</h3><p>Определяем критерии поиска или подготовки объекта к продаже, согласуем удобный формат связи.</p></div><b>↗</b></article>
+          <article class="process-item"><span>03</span><div><h3>Подбираем и сравниваем</h3><p>Рассматриваем предложения, сопоставляем цену, характеристики, район и особенности каждого варианта.</p></div><b>↗</b></article>
+          <article class="process-item"><span>04</span><div><h3>Организуем просмотр и проверку</h3><p>Уточняем состояние объекта и список документов, которые необходимо изучить до принятия решения.</p></div><b>↗</b></article>
+          <article class="process-item"><span>05</span><div><h3>Готовим сделку</h3><p>Помогаем согласовать дальнейшие шаги, документы, условия договора и порядок расчётов.</p></div><b>↗</b></article>
+          <article class="process-item"><span>06</span><div><h3>Остаёмся на связи</h3><p>Координируем процесс до завершения согласованных этапов и передачи объекта.</p></div><b>✓</b></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq-section" id="faq">
+      <div class="container faq-grid">
+        <div class="section-heading">
+          <span class="kicker">Ответы на вопросы</span>
+          <h2>Коротко<br><em>о главном</em></h2>
+          <p class="section-aside">Если вашего вопроса нет в списке, позвоните или напишите нам — обсудим детали.</p>
+        </div>
+        <div class="faq-list">
+          <details><summary>С чего начать поиск недвижимости?<span>+</span></summary><p>Определите бюджет, тип объекта и несколько обязательных критериев: район, площадь, количество комнат или назначение помещения. На первой консультации мы уточним детали и обсудим возможный порядок поиска.</p></details>
+          <details><summary>Вы помогаете продать квартиру или дом?<span>+</span></summary><p>Да. Обсудим характеристики объекта и документы, сравним его с похожими предложениями, согласуем подход к цене и поможем организовать коммуникацию с потенциальными покупателями.</p></details>
+          <details><summary>Вы проверяете документы?<span>+</span></summary><p>Помогаем определить документы и обстоятельства, которые следует проверить до сделки, и сопровождаем юридические этапы в рамках согласованной услуги. Состав проверки зависит от ситуации.</p></details>
+          <details><summary>Где находится офис и когда вы работаете?<span>+</span></summary><p>Мариуполь, проспект Строителей, 136А, 2 этаж, каб. 5. Понедельник–пятница, с 9:00 до 17:00. Суббота и воскресенье — выходные.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="kicker">Связаться</span>
+          <h2>Готовы обсудить<br><em>вашу недвижимость?</em></h2>
+          <p class="section-aside">Расскажите о своей задаче — подскажем, с чего лучше начать, и ответим на все вопросы.</p>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-orange" href="contacts.html#request">Оставить заявку <span>↗</span></a>
+          <a class="btn" href="tel:+79491239780">Позвонить +7 (949) 123-97-80</a>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
     <div class="container footer-main">
-      <a class="brand brand-footer" href="#top"><img src="assets/logo.png" alt="" onerror="this.hidden=true"><span>ОЛИМП<small>АГЕНТСТВО НЕДВИЖИМОСТИ</small></span></a>
+      <a class="brand brand-footer" href="#top"><img class="logo-dark" src="assets/logo-dark.png" alt="" onerror="this.hidden=true"><img class="logo-light" src="assets/logo-light.png" alt="" onerror="this.hidden=true"><span>ОЛИМП<small>АГЕНТСТВО НЕДВИЖИМОСТИ</small></span></a>
       <p>Помогаем принимать взвешенные решения о недвижимости в Мариуполе.</p>
       <a class="footer-phone" href="tel:+79491239780">+7 (949) 123-97-80</a>
     </div>

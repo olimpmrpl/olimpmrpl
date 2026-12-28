@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>try{var t=localStorage.getItem('olimp-theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}document.documentElement.dataset.theme=t;}catch(e){}</script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -17,7 +18,7 @@
   <header class="header" id="top">
     <div class="container header-inner">
       <a class="brand" href="index.html" aria-label="ОЛИМП — главная">
-        <img src="assets/logo.png" alt="" onerror="this.hidden=true">
+        <img class="logo-dark" src="assets/logo-dark.png" alt="" onerror="this.hidden=true"><img class="logo-light" src="assets/logo-light.png" alt="" onerror="this.hidden=true">
         <span>ОЛИМП<small>АГЕНТСТВО НЕДВИЖИМОСТИ</small></span>
       </a>
       <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="mainNav">
@@ -32,6 +33,7 @@
         <a href="about.html">О компании</a>
         <a href="contacts.html" class="active">Контакты</a>
       </nav>
+      <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему" title="Сменить тему"><span class="icon-sun">☀</span><span class="icon-moon">☾</span></button>
       <div class="header-contact">
         <a class="header-phone" href="tel:+79491239780">+7 (949) 123-97-80</a>
         <span>Пн–Пт · 9:00–17:00</span>
@@ -137,7 +139,7 @@
 
   <footer class="footer">
     <div class="container footer-main">
-      <a class="brand brand-footer" href="#top"><img src="assets/logo.png" alt="" onerror="this.hidden=true"><span>ОЛИМП<small>АГЕНТСТВО НЕДВИЖИМОСТИ</small></span></a>
+      <a class="brand brand-footer" href="#top"><img class="logo-dark" src="assets/logo-dark.png" alt="" onerror="this.hidden=true"><img class="logo-light" src="assets/logo-light.png" alt="" onerror="this.hidden=true"><span>ОЛИМП<small>АГЕНТСТВО НЕДВИЖИМОСТИ</small></span></a>
       <p>Помогаем принимать взвешенные решения о недвижимости в Мариуполе.</p>
       <a class="footer-phone" href="tel:+79491239780">+7 (949) 123-97-80</a>
     </div>

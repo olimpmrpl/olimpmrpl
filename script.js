@@ -3,6 +3,15 @@
   const menuToggle = $("menuToggle");
   const nav = $("mainNav");
 
+  const themeToggle = $("themeToggle");
+  if (themeToggle) {
+    themeToggle.addEventListener("click", () => {
+      const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem("olimp-theme", next); } catch (e) {}
+    });
+  }
+
   // Highlight current page in navigation
   if (nav) {
     const path = location.pathname.split("/").pop() || "index.html";
