@@ -3,7 +3,7 @@
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
   const rub = n => Math.round(n).toLocaleString('ru-RU') + ' ₽';
   const CATS = { flat: 'Квартиры', new: 'Новостройки', house: 'Дома', land: 'Участки', com: 'Коммерция', rent: 'Аренда' };
-  let all = [], map, layer;
+  let all = [], map = null, markersLayer = null;
 
   const dname = d => {
     const s = String(d || '').trim();
@@ -64,43 +64,62 @@
   }
 
   let shown = [];
+  const NEON = '#ff2d2d';
+  const DISTRICTS = {
+    'Центральный район': [[47.108, 37.528], [47.108, 37.562], [47.086, 37.562], [47.086, 37.528]],
+    'Ильичёвский район': [[47.138, 37.532], [47.138, 37.592], [47.108, 37.592], [47.108, 37.532]],
+    'Левобережный район': [[47.086, 37.488], [47.086, 37.528], [47.052, 37.528], [47.052, 37.488]],
+    'Жовтневый район': [[47.108, 37.562], [47.108, 37.625], [47.086, 37.625], [47.086, 37.562]]
+  };
+  const districtEls = {};
+  let lastSelectedDistrict = '';
+
+  function styleDistricts() {
+    const selected = $('district')?.value || '';
+    Object.entries(districtEls).forEach(([name, els]) => {
+      const active = selected === name;
+      els.glow.setStyle({ opacity: active ? 0.35 : 0 });
+      els.line.setStyle(active
+        ? { color: NEON, weight: 3, opacity: 1, fillColor: NEON, fillOpacity: 0.08 }
+        : { color: '#9aa0a6', weight: 1.5, opacity: 0.5, fillColor: '#9aa0a6', fillOpacity: 0.04 });
+    });
+  }
+
   function drawMap() {
-    const box = $('map');
-    if (!box || !box.offsetWidth) return;
-    const pts = shown.filter(o => o.lat && o.lng);
-    if (!window.YANDEX_KEY) {
-      if (!pts.length) {
-        box.innerHTML = '<div style="display:grid;place-items:center;height:100%;color:var(--muted);padding:24px;text-align:center">Нет объектов с координатами для карты</div>';
-        return;
+    if (!map || !markersLayer) return;
+    styleDistricts();
+    markersLayer.clearLayers();
+    shown.filter(o => o.lat && o.lng).forEach(o => {
+      const mark = L.circleMarker([o.lat, o.lng], { radius: 8, color: '#ffffff', weight: 2, fillColor: '#f26a1c', fillOpacity: 1 });
+      mark.bindPopup(`<b>${esc(o.title)}</b><br>${rub(o.price)}${o.deal === 'rent' ? ' / мес' : ''}<br>${esc(o.address)}`);
+      mark.on('click', () => open_(o));
+      mark.addTo(markersLayer);
+    });
+    const selected = $('district')?.value || '';
+    if (selected !== lastSelectedDistrict) {
+      lastSelectedDistrict = selected;
+      if (selected && districtEls[selected]) {
+        map.flyToBounds(districtEls[selected].line.getBounds(), { padding: [40, 40], duration: 0.8 });
+      } else {
+        map.flyTo([47.097, 37.543], 12, { duration: 0.8 });
       }
-      const marks = pts.slice(0, 90).map(o => `${o.lng},${o.lat},pm2orm`).join('~');
-      box.innerHTML = `<iframe title="Яндекс Карта объектов" loading="lazy" src="https://yandex.ru/map-widget/v1/?ll=${pts[0].lng},${pts[0].lat}&z=12&pt=${marks}"></iframe>`;
-      return;
     }
-    if (!map) return;
-    map.container.fitToViewport();
-    layer.removeAll();
-    layer.add(pts.map(o => {
-      const mark = new ymaps.Placemark([o.lat, o.lng], { iconContent: (o.price / 1e6 >= 1 ? +(o.price / 1e6).toFixed(2) + ' млн' : Math.round(o.price / 1000) + ' тыс') },
-        { preset: 'islands#orangeStretchyIcon' });
-      mark.events.add('click', () => open_(o));
-      return mark;
-    }));
-    if (pts.length) map.setBounds(layer.getBounds(), { checkZoomRange: true, zoomMargin: 40 }).then(() => { if (map.getZoom() > 16) map.setZoom(16); });
   }
 
   function startMap() {
-    if (!$('map') || !window.YANDEX_KEY) return;
-    const s = document.createElement('script');
-    s.src = 'https://api-maps.yandex.ru/2.1/?lang=ru_RU&apikey=' + encodeURIComponent(window.YANDEX_KEY);
-    s.onload = () => ymaps.ready(() => {
-      map = new ymaps.Map('map', { center: [47.097, 37.543], zoom: 12, controls: ['zoomControl', 'fullscreenControl'] });
-      layer = new ymaps.Clusterer({ preset: 'islands#orangeClusterIcons' });
-      map.geoObjects.add(layer);
-      drawMap();
+    if (!$('map') || !window.L) return;
+    map = L.map('map', { scrollWheelZoom: true }).setView([47.097, 37.543], 12);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
+    }).addTo(map);
+    markersLayer = L.layerGroup().addTo(map);
+    Object.entries(DISTRICTS).forEach(([name, latlngs]) => {
+      const glow = L.polygon(latlngs, { color: NEON, weight: 12, opacity: 0, fillOpacity: 0, interactive: false }).addTo(map);
+      const line = L.polygon(latlngs, { color: '#9aa0a6', weight: 1.5, opacity: 0.5, fillColor: '#9aa0a6', fillOpacity: 0.04 }).addTo(map);
+      districtEls[name] = { glow, line };
     });
-    s.onerror = () => { $('map').textContent = 'Карта не загрузилась. Проверьте ключ в config.js.'; };
-    document.head.append(s);
+    drawMap();
   }
 
   function draw() {
@@ -154,6 +173,7 @@
     $('mBtn').onclick = () => {
       const on = document.querySelector('.split').classList.toggle('show-map');
       $('mBtn').textContent = on ? 'Списком' : 'На карте';
+      if (map) { map.invalidateSize(); setTimeout(() => map.invalidateSize(), 300); }
       drawMap();
     };
   }
