@@ -3,7 +3,15 @@
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
   const rub = n => Math.round(n).toLocaleString('ru-RU') + ' ₽';
   const CATS = { flat: 'Квартиры', new: 'Новостройки', house: 'Дома', land: 'Участки', com: 'Коммерция', rent: 'Аренда' };
-  let all = [], map, layer;
+  let all = [];
+
+  const dname = d => {
+    const s = String(d || '').trim();
+    if (!s) return '';
+    const base = s.replace(/\s+района?$/i, '').trim();
+    const known = { 'центральный': 'Центральный', 'ильичевский': 'Ильичёвский', 'ильичёвский': 'Ильичёвский', 'левобережный': 'Левобережный', 'приморский': 'Приморский', 'жовтневый': 'Жовтневый' };
+    return (known[base.toLowerCase()] || base) + ' район';
+  };
 
   function card(o) {
     const b = document.createElement('button');
@@ -40,7 +48,7 @@
     if (o.floor && o.floors) bits.push(o.floor + '/' + o.floors + ' эт.');
     if (o.district) bits.push(o.district);
     if (o.area && o.deal !== 'rent') bits.push(Math.round(o.price / o.area).toLocaleString('ru-RU') + ' ₽/м²');
-    d.innerHTML = (o.images || []).map(i => `<img src="${esc(i)}" alt="">`).join('') +
+    d.innerHTML = (o.images || []).map(i => `<img src="${esc(i)}" alt="" loading="lazy" decoding="async">`).join('') +
       `<h2>${esc(o.title)}</h2>
       <h3>${rub(o.price)}${o.deal === 'rent' ? ' / мес' : ''}</h3>
       ${bits.length ? `<p class="meta">${esc(bits.join(' · '))}</p>` : ''}
@@ -48,7 +56,7 @@
       <p>${esc(o.description)}</p>
       <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px">
         <a class="btn btn-orange" href="tel:+79491239780">Позвонить</a>
-        <a class="btn" href="https://t.me/olimp_mrpl" target="_blank" rel="noopener">Telegram</a>
+        <a class="btn" href="https://t.me/olimp_helper" target="_blank" rel="noopener">Telegram: @olimp_helper</a>
         <button type="button" class="btn" id="dlgClose">Закрыть</button>
       </div>`;
     d.querySelector('#dlgClose').onclick = () => d.close();
@@ -60,39 +68,12 @@
     const box = $('map');
     if (!box || !box.offsetWidth) return;
     const pts = shown.filter(o => o.lat && o.lng);
-    if (!window.YANDEX_KEY) {
-      if (!pts.length) {
-        box.innerHTML = '<div style="display:grid;place-items:center;height:100%;color:var(--muted);padding:24px;text-align:center">Нет объектов с координатами для карты</div>';
-        return;
-      }
-      const marks = pts.slice(0, 90).map(o => `${o.lng},${o.lat},pm2orm`).join('~');
-      box.innerHTML = `<iframe title="Яндекс Карта объектов" loading="lazy" src="https://yandex.ru/map-widget/v1/?ll=${pts[0].lng},${pts[0].lat}&z=12&pt=${marks}"></iframe>`;
+    if (!pts.length) {
+      box.innerHTML = '<div style="display:grid;place-items:center;height:100%;color:var(--text-muted);padding:24px;text-align:center">Нет объектов с координатами для карты</div>';
       return;
     }
-    if (!map) return;
-    map.container.fitToViewport();
-    layer.removeAll();
-    layer.add(pts.map(o => {
-      const mark = new ymaps.Placemark([o.lat, o.lng], { iconContent: (o.price / 1e6 >= 1 ? +(o.price / 1e6).toFixed(2) + ' млн' : Math.round(o.price / 1000) + ' тыс') },
-        { preset: 'islands#orangeStretchyIcon' });
-      mark.events.add('click', () => open_(o));
-      return mark;
-    }));
-    if (pts.length) map.setBounds(layer.getBounds(), { checkZoomRange: true, zoomMargin: 40 }).then(() => { if (map.getZoom() > 16) map.setZoom(16); });
-  }
-
-  function startMap() {
-    if (!$('map') || !window.YANDEX_KEY) return;
-    const s = document.createElement('script');
-    s.src = 'https://api-maps.yandex.ru/2.1/?lang=ru_RU&apikey=' + encodeURIComponent(window.YANDEX_KEY);
-    s.onload = () => ymaps.ready(() => {
-      map = new ymaps.Map('map', { center: [47.097, 37.543], zoom: 12, controls: ['zoomControl', 'fullscreenControl'] });
-      layer = new ymaps.Clusterer({ preset: 'islands#orangeClusterIcons' });
-      map.geoObjects.add(layer);
-      drawMap();
-    });
-    s.onerror = () => { $('map').textContent = 'Карта не загрузилась. Проверьте ключ в config.js.'; };
-    document.head.append(s);
+    const marks = pts.slice(0, 90).map(o => `${o.lng},${o.lat},pm2orm`).join('~');
+    box.innerHTML = `<iframe title="Яндекс Карта объектов" loading="lazy" src="https://yandex.ru/map-widget/v1/?ll=${pts[0].lng},${pts[0].lat}&z=12&pt=${marks}"></iframe>`;
   }
 
   function draw() {
@@ -120,7 +101,7 @@
       return o.category === cat;
     }).filter(o =>
       (!r || (r === 4 ? o.rooms >= 4 : +o.rooms === r)) &&
-      (!d || o.district === d) &&
+      (!d || dname(o.district) === d) &&
       o.price >= min && o.price <= max &&
       (!area || o.area >= area) &&
       (String(o.address) + ' ' + String(o.title) + ' ' + String(o.district)).toLowerCase().includes(q)
@@ -131,7 +112,7 @@
     $('list').replaceChildren(...shown.map(card));
     if (!shown.length) {
       const empty = document.createElement('p');
-      empty.style.cssText = 'color:var(--muted);padding:24px 0;grid-column:1/-1';
+      empty.style.cssText = 'color:var(--text-muted);padding:24px 0;grid-column:1/-1';
       empty.textContent = 'Ничего не нашлось. Сбросьте фильтры или позвоните нам: +7 (949) 123-97-80';
       $('list').append(empty);
     }
@@ -149,13 +130,12 @@
       drawMap();
     };
   }
-  startMap();
   const load = u => fetch(u).then(r => { if (!r.ok) throw 0; return r.json(); });
   load('feed.php').catch(() => load('objects.json')).then(data => {
     all = data;
     if ($('district')) {
-      $('district').innerHTML = '<option value="">Все районы</option>' +
-        [...new Set(all.map(o => o.district).filter(Boolean))].sort().map(x => `<option>${esc(x)}</option>`).join('');
+      const districtList = [...new Set(['Центральный район', 'Ильичёвский район', 'Левобережный район', 'Жовтневый район', ...all.map(o => dname(o.district)).filter(Boolean)])].sort();
+      $('district').innerHTML = '<option value="">Все районы</option>' + districtList.map(x => `<option>${esc(x)}</option>`).join('');
       addEventListener('hashchange', draw);
     }
     draw();

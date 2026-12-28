@@ -3,28 +3,35 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101f3d">
+  <meta name="theme-color" content="#0f1d3f">
   <meta name="description" content="Агентство недвижимости «ОЛИМП» в Мариуполе. Подбор, покупка и продажа квартир, домов, участков и коммерческой недвижимости. Проверка документов и сопровождение сделки.">
   <title>Услуги — ОЛИМП, Мариуполь</title>
   <link rel="icon" href="assets/favicon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
-  <link rel="stylesheet" href="style.css">
+  <script>try{var t=localStorage.getItem('olimp-theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <link rel="stylesheet" href="style.css?v=20261228-6">
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержимому</a>
   <header class="header" id="top">
     <div class="container header-inner">
       <a class="brand" href="index.html" aria-label="ОЛИМП — главная">
-        <img src="assets/logo.png" alt="" onerror="this.hidden=true">
+        <img class="logo-dark" src="assets/logo-dark.svg?v=20261228-4" alt="" onerror="this.hidden=true"><img class="logo-light" src="assets/logo-light.svg?v=20261228-4" alt="" onerror="this.hidden=true">
         <span>ОЛИМП<small>АГЕНТСТВО НЕДВИЖИМОСТИ</small></span>
       </a>
       <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="mainNav">
         <span></span><span></span><span></span>
       </button>
-      <nav class="nav" id="mainNav" aria-label="Основная навигация"><a href="index.html">Главная</a><a href="catalog.html#flat">Купить</a><a href="catalog.html#rent">Аренда</a><a href="newbuildings.html">Новостройки</a><a href="services.html">Услуги</a><a href="about.html">О компании</a><a href="contacts.html">Контакты</a></nav>
+      <nav class="nav" id="mainNav" aria-label="Основная навигация">
+        <a href="index.html">Главная</a>
+        <a href="catalog.html#flat">Купить</a>
+        <a href="catalog.html#rent">Аренда</a>
+        <a href="newbuildings.html">Новостройки</a>
+        <a href="services.html" class="active">Услуги</a>
+        <a href="about.html">О компании</a>
+        <a href="social.html">Соцсети</a>
+        <a href="contacts.html">Контакты</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему" title="Сменить тему"><span class="icon-sun">☀</span><span class="icon-moon">☾</span></button>
       <div class="header-contact">
         <a class="header-phone" href="tel:+79491239780">+7 (949) 123-97-80</a>
         <span>Пн–Пт · 9:00–17:00</span>
@@ -36,29 +43,60 @@
     <section class="section services-section" id="services">
       <div class="container">
         <div class="section-top">
-          <div class="section-heading"><span class="kicker">Направления работы</span><h2>Решения для разных<br><em>задач с недвижимостью</em></h2></div>
+          <div class="section-heading">
+            <span class="kicker">Направления работы</span>
+            <h2>Решения для разных<br><em>задач с недвижимостью</em></h2>
+          </div>
           <p class="section-aside">От первого обсуждения до оформления сделки — помогаем выстроить понятный маршрут с учётом вашей ситуации.</p>
         </div>
         <div class="service-grid">
           <article class="service-card service-feature">
-            <div class="service-photo photo-flat"></div><div class="service-body"><span class="service-tag">01 / Покупателям</span><h3>Покупка квартиры</h3><p>Поможем определить приоритеты, сравнить предложения по району, состоянию, площади и стоимости. Обсудим вопросы для собственника и организуем просмотры подходящих вариантов.</p><a href="contacts.html?intent=Покупка квартиры#request"  class="text-link">Обсудить покупку <span>→</span></a></div>
+            <div class="service-photo photo-flat"></div>
+            <div class="service-body">
+              <span class="service-tag">01 / Покупателям</span>
+              <h3>Покупка квартиры</h3>
+              <p>Поможем определить приоритеты, сравнить предложения по району, состоянию, площади и стоимости. Обсудим вопросы для собственника и организуем просмотры подходящих вариантов.</p>
+              <a href="contacts.html?intent=Покупка квартиры#request" class="btn">Обсудить покупку <span>↗</span></a>
+            </div>
           </article>
           <article class="service-card">
-            <div class="service-photo photo-house"></div><div class="service-body"><span class="service-tag">02 / Покупателям</span><h3>Дома и участки</h3><p>Подбор домов, коттеджей и земельных участков. Обращаем внимание на назначение земли, коммуникации, подъезд, состояние строений и документы.</p><a href="contacts.html?intent=Покупка дома или участка#request"  class="text-link">Найти дом или участок <span>→</span></a></div>
+            <div class="service-photo photo-house"></div>
+            <div class="service-body">
+              <span class="service-tag">02 / Покупателям</span>
+              <h3>Дома и участки</h3>
+              <p>Подбор домов, коттеджей и земельных участков. Обращаем внимание на назначение земли, коммуникации, подъезд, состояние строений и документы.</p>
+              <a href="contacts.html?intent=Покупка дома или участка#request" class="btn">Найти дом или участок <span>↗</span></a>
+            </div>
           </article>
           <article class="service-card">
-            <div class="service-photo photo-sale"></div><div class="service-body"><span class="service-tag">03 / Собственникам</span><h3>Продажа объекта</h3><p>Поможем определить обоснованный диапазон цены, подготовить информацию об объекте, организовать коммуникацию с покупателями и сопровождать сделку.</p><a href="contacts.html?intent=Продажа недвижимости#request"  class="text-link">Обсудить продажу <span>→</span></a></div>
+            <div class="service-photo photo-sale"></div>
+            <div class="service-body">
+              <span class="service-tag">03 / Собственникам</span>
+              <h3>Продажа объекта</h3>
+              <p>Поможем определить обоснованный диапазон цены, подготовить информацию об объекте, организовать коммуникацию с покупателями и сопровождать сделку.</p>
+              <a href="contacts.html?intent=Продажа недвижимости#request" class="btn">Обсудить продажу <span>↗</span></a>
+            </div>
           </article>
           <article class="service-card">
-            <div class="service-photo photo-commercial"></div><div class="service-body"><span class="service-tag">04 / Для бизнеса</span><h3>Коммерческая недвижимость</h3><p>Подбор и продажа помещений для торговли, услуг, офиса или других задач. Уточняем назначение, площадь, расположение и требования к помещению.</p><a href="contacts.html?intent=Коммерческая недвижимость#request"  class="text-link">Обсудить коммерческий объект <span>→</span></a></div>
+            <div class="service-photo photo-commercial"></div>
+            <div class="service-body">
+              <span class="service-tag">04 / Для бизнеса</span>
+              <h3>Коммерческая недвижимость</h3>
+              <p>Подбор и продажа помещений для торговли, услуг, офиса или других задач. Уточняем назначение, площадь, расположение и требования к помещению.</p>
+              <a href="contacts.html?intent=Коммерческая недвижимость#request" class="btn">Обсудить коммерческий объект <span>↗</span></a>
+            </div>
           </article>
         </div>
       </div>
     </section>
+
     <section class="section process-section" id="process">
       <div class="container">
         <div class="section-top">
-          <div class="section-heading"><span class="kicker">Прозрачный процесс</span><h2>От запроса<br><em>до ключей</em></h2></div>
+          <div class="section-heading">
+            <span class="kicker">Прозрачный процесс</span>
+            <h2>От запроса<br><em>до ключей</em></h2>
+          </div>
           <p class="section-aside">Состав и последовательность действий зависят от объекта и вашей задачи. Ниже — базовый порядок, который помогает ничего не упустить.</p>
         </div>
         <div class="process-list">
@@ -71,10 +109,11 @@
         </div>
       </div>
     </section>
+
     <section class="section checklist-section">
       <div class="container checklist-grid">
         <div class="checklist-image">
-          <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1100&q=85" alt="Детали интерьера современной квартиры" loading="lazy">
+          <img src="assets/img/checklist.webp" alt="Детали интерьера современной квартиры" loading="lazy" decoding="async">
         </div>
         <div class="checklist-copy">
           <span class="kicker">Полезно знать</span>
@@ -88,18 +127,17 @@
         </div>
       </div>
     </section>
-</main>
+  </main>
 
   <footer class="footer">
     <div class="container footer-main">
-      <a class="brand brand-footer" href="#top"><img src="assets/logo.png" alt="" onerror="this.hidden=true"><span>ОЛИМП<small>АГЕНТСТВО НЕДВИЖИМОСТИ</small></span></a>
+      <a class="brand brand-footer" href="#top"><img src="assets/logo-dark.svg?v=20261228-4" alt="" onerror="this.hidden=true"><span>ОЛИМП<small>АГЕНТСТВО НЕДВИЖИМОСТИ</small></span></a>
       <p>Помогаем принимать взвешенные решения о недвижимости в Мариуполе.</p>
       <a class="footer-phone" href="tel:+79491239780">+7 (949) 123-97-80</a>
     </div>
     <div class="container footer-bottom"><span>© <span id="year"></span> «ОЛИМП» — агентство недвижимости</span><a href="#top">Наверх ↑</a><span>Информация на сайте носит справочный характер.</span></div>
   </footer>
 
-  <a class="mobile-call" href="tel:+79491239780"><span>☎</span> Позвонить в «ОЛИМП»</a>
-  <script src="script.js"></script>
+  <script src="script.js?v=20261228-4"></script>
 </body>
 </html>
